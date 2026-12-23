@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>api-watchtower</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='chart.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">api-watchtower<span>{{ version }}</span></div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-endpoints" aria-selected="true">Endpoints</button>
+      <button role="tab" id="tab-alerts" aria-selected="false">Alerts <span id="unseen" class="badge" hidden></span></button>
+    </nav>
+    <div class="spacer"></div>
+    {% if demo %}<span class="muted">Demo with invented history</span>{% endif %}
+    <button class="button primary" id="add">Add endpoint</button>
+  </header>
+  <div id="message" class="notice error" role="alert" hidden></div>
+  <main id="view"></main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="form" autocomplete="off" novalidate>
+      <h2 id="editor-title"></h2>
+      <div class="fields">
+        <label class="wide">Name <input name="name" maxlength="80" placeholder="Orders API"></label>
+        <label class="wide">Address <input name="url" maxlength="2000" spellcheck="false" placeholder="https://api.example.com/health"></label>
+        <label>Method <select name="method"><option>GET</option><option>HEAD</option></select></label>
+        <label>Expected status <input name="expected_status" value="200-299"></label>
+        <label>Check every (seconds) <input name="interval_seconds" type="number" min="30" max="86400" value="60"></label>
+        <label>Timeout (seconds) <input name="timeout_seconds" type="number" min="1" max="30" value="10"></label>
+        <label>Failures before an alert <input name="failure_threshold" type="number" min="1" max="10" value="3"></label>
+        <label>Slow above (ms, 0 for off) <input name="slow_ms" type="number" min="0" max="30000" value="0"></label>
+        <label class="wide">Answer must contain <input name="expected_text" maxlength="200" placeholder="Optional"></label>
+        <label class="wide">Bearer token variable <input name="token_variable" maxlength="80" spellcheck="false" placeholder="Optional, such as WATCHTOWER_TOKEN_ORDERS"></label>
+        <label class="wide check"><input name="enabled" type="checkbox" checked> Monitoring is on</label>
+        <label class="wide check" id="permission"><input name="authorized" type="checkbox"> I own this endpoint or have permission to monitor it</label>
+      </div>
+      <div id="form-error" class="notice error" role="alert" hidden></div>
+      <div class="actions">
+        <button type="button" class="button quiet" id="delete">Delete</button>
+        <div class="spacer"></div>
+        <button type="button" class="button" id="cancel">Cancel</button>
+        <button class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-watchtower"
+version = "1.0.0"
+description = "Self-hosted API uptime and latency dashboard"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["flask>=3.0", "requests>=2.31", "python-dotenv>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+api-watchtower = "api_watchtower.__main__:main"
+
+[tool.setuptools]
+packages = ["api_watchtower"]
+
+[tool.setuptools.package-data]
+api_watchtower = ["static/*", "templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
